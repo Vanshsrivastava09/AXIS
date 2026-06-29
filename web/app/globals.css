@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 228 36% 5%;
+    --foreground: 220 24% 96%;
+    --card: 226 31% 8%;
+    --card-foreground: 220 24% 96%;
+    --popover: 226 31% 8%;
+    --popover-foreground: 220 24% 96%;
+    --primary: 252 90% 69%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 225 20% 13%;
+    --secondary-foreground: 220 24% 96%;
+    --muted: 225 18% 14%;
+    --muted-foreground: 221 14% 68%;
+    --accent: 196 96% 63%;
+    --accent-foreground: 230 34% 6%;
+    --destructive: 0 76% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 226 19% 18%;
+    --input: 226 19% 18%;
+    --ring: 252 90% 69%;
+    --radius: 1rem;
+  }
+
+  .dark {
+    --background: 228 36% 5%;
+    --foreground: 220 24% 96%;
+    --card: 226 31% 8%;
+    --card-foreground: 220 24% 96%;
+    --popover: 226 31% 8%;
+    --popover-foreground: 220 24% 96%;
+    --primary: 252 90% 69%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 225 20% 13%;
+    --secondary-foreground: 220 24% 96%;
+    --muted: 225 18% 14%;
+    --muted-foreground: 221 14% 68%;
+    --accent: 196 96% 63%;
+    --accent-foreground: 230 34% 6%;
+    --destructive: 0 76% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 226 19% 18%;
+    --input: 226 19% 18%;
+    --ring: 252 90% 69%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply min-h-screen bg-background text-foreground antialiased;
+    font-feature-settings:
+      "rlig" 1,
+      "calt" 1;
+  }
+
+  ::selection {
+    @apply bg-primary/30 text-foreground;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply border border-white/10 bg-white/[0.04] shadow-2xl shadow-black/30 backdrop-blur-xl;
+  }
+
+  .glass-panel-strong {
+    @apply border border-white/15 bg-white/[0.08] shadow-2xl shadow-black/40 backdrop-blur-2xl;
+  }
+
+  .hero-radial {
+    background:
+      radial-gradient(60% 40% at 20% 10%, hsl(var(--primary) / 0.25), transparent 60%),
+      radial-gradient(40% 35% at 80% 0%, hsl(var(--accent) / 0.2), transparent 62%),
+      radial-gradient(36% 44% at 50% 100%, hsl(var(--primary) / 0.12), transparent 70%);
+  }
+
+  .premium-grid {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+    background-size: 52px 52px;
+  }
+
+  .motion-safe-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+  }
+}
